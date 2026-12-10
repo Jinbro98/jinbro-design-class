@@ -1,0 +1,11 @@
+{
+  "name": "jinbro-design-class",
+  "owner": { "name": "김진형 (jinbro)" },
+  "plugins": [
+    {
+      "name": "jinbro-design-class",
+      "source": "./",
+      "description": "jinbro 디자인 마감 워크숍 실습 코치 + 디자인 스킬 5종 (UI UX Pro Max, Taste Skill, Hallmark, Emil Design Engineering, Impeccable)"
+    }
+  ]
+}

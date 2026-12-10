@@ -1,0 +1,99 @@
+# 설치 스크립트 시험: 맥 (curl | bash) · 윈도우 PowerShell 5.1 (irm | iex) · 윈도우 Git Bash
+# 실제 사용자 폴더 대신 러너 임시 폴더에 설치해 본다.
+name: test-install
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['install.sh', 'install.ps1', 'skills/jinbro-design-class/scripts/**', '.github/workflows/test-install.yml']
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    env:
+      JINBRO_DESIGN_BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: one-line install
+        run: |
+          export JINBRO_DESIGN_CLAUDE_DEST="$RUNNER_TEMP/claude/skills"
+          export JINBRO_DESIGN_CODEX_DEST="$RUNNER_TEMP/agents/skills"
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
+          for s in jinbro-design-class ui-ux-pro-max design-taste-frontend hallmark emil-design-eng impeccable; do
+            test -f "$JINBRO_DESIGN_CLAUDE_DEST/$s/SKILL.md"
+            test -f "$JINBRO_DESIGN_CODEX_DEST/$s/SKILL.md"
+          done
+          python3 "$JINBRO_DESIGN_CLAUDE_DEST/ui-ux-pro-max/scripts/search.py" "coffee roastery" --domain product -n 1
+      - name: reinstall keeps edited files (moved to backup, never deleted)
+        run: |
+          export JINBRO_DESIGN_CLAUDE_DEST="$RUNNER_TEMP/claude/skills"
+          export JINBRO_DESIGN_CODEX_DEST="$RUNNER_TEMP/agents/skills"
+          echo "my note" > "$JINBRO_DESIGN_CLAUDE_DEST/hallmark/my-note.md"
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
+          test "$(cat "$HOME"/.jinbro-design-class/backup/*/claude/hallmark/my-note.md)" = "my note"
+          test ! -e "$JINBRO_DESIGN_CLAUDE_DEST/hallmark/my-note.md"
+          test -f "$JINBRO_DESIGN_CLAUDE_DEST/hallmark/SKILL.md"
+          # unchanged skills are left alone: only hallmark was moved
+          test "$(ls "$HOME"/.jinbro-design-class/backup/*/claude | wc -l | tr -d ' ')" = "1"
+          test ! -d "$(ls -d "$HOME"/.jinbro-design-class/backup/*)/codex"
+      - name: coach setup (twice)
+        run: |
+          mkdir -p "$RUNNER_TEMP/site" && cd "$RUNNER_TEMP/site"
+          bash "$RUNNER_TEMP/claude/skills/jinbro-design-class/scripts/setup.sh" --sample
+          bash "$RUNNER_TEMP/claude/skills/jinbro-design-class/scripts/setup.sh" --sample
+          test -f 프롬프트팩.md && test -f index.html && test -f 수업코치/jinbro-design-class/SKILL.md
+
+  windows:
+    runs-on: windows-latest
+    env:
+      JINBRO_DESIGN_BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: one-line install (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion
+          $env:JINBRO_DESIGN_CLAUDE_DEST = Join-Path $env:RUNNER_TEMP 'claude\skills'
+          $env:JINBRO_DESIGN_CODEX_DEST = Join-Path $env:RUNNER_TEMP 'agents\skills'
+          irm "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.ps1" | iex
+          foreach ($s in 'jinbro-design-class','ui-ux-pro-max','design-taste-frontend','hallmark','emil-design-eng','impeccable') {
+            if (-not (Test-Path (Join-Path $env:JINBRO_DESIGN_CLAUDE_DEST "$s\SKILL.md"))) { throw "claude: $s not installed" }
+            if (-not (Test-Path (Join-Path $env:JINBRO_DESIGN_CODEX_DEST "$s\SKILL.md"))) { throw "codex: $s not installed" }
+          }
+      - name: reinstall keeps edited files (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          $env:JINBRO_DESIGN_CLAUDE_DEST = Join-Path $env:RUNNER_TEMP 'claude\skills'
+          $env:JINBRO_DESIGN_CODEX_DEST = Join-Path $env:RUNNER_TEMP 'agents\skills'
+          Set-Content -LiteralPath (Join-Path $env:JINBRO_DESIGN_CLAUDE_DEST 'hallmark\my-note.md') -Value 'my note' -Encoding ASCII
+          irm "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.ps1" | iex
+          $kept = Get-ChildItem -Path (Join-Path $HOME '.jinbro-design-class\backup\*\claude\hallmark\my-note.md')
+          if (-not $kept) { throw 'edited file was not kept in the backup' }
+          if ((Get-Content -LiteralPath $kept[0].FullName -Raw).Trim() -ne 'my note') { throw 'edited file content changed' }
+          if (Test-Path (Join-Path $env:JINBRO_DESIGN_CLAUDE_DEST 'hallmark\my-note.md')) { throw 'fresh copy still has the edited file' }
+          if (-not (Test-Path (Join-Path $env:JINBRO_DESIGN_CLAUDE_DEST 'hallmark\SKILL.md'))) { throw 'hallmark was not reinstalled' }
+          $moved = @(Get-ChildItem -Path (Join-Path $HOME '.jinbro-design-class\backup\*\claude') -Directory)
+          if ($moved.Count -ne 1) { throw "expected only hallmark in the backup, found $($moved.Count)" }
+          if (Test-Path (Join-Path $HOME '.jinbro-design-class\backup\*\codex')) { throw 'unchanged codex skills were moved' }
+      - name: coach setup.ps1 (Windows PowerShell 5.1, twice)
+        shell: powershell
+        run: |
+          $t = Join-Path $env:RUNNER_TEMP 'site'
+          New-Item -ItemType Directory -Force $t | Out-Null
+          Set-Location $t
+          $s = Join-Path $env:RUNNER_TEMP 'claude\skills\jinbro-design-class\scripts\setup.ps1'
+          powershell -NoProfile -ExecutionPolicy Bypass -File $s -Sample
+          if ($LASTEXITCODE -ne 0) { throw 'setup failed' }
+          powershell -NoProfile -ExecutionPolicy Bypass -File $s -Sample
+          function K([int[]]$c) { -join ($c | ForEach-Object { [char]$_ }) }
+          $need = @((K 54532,47212,54532,53944,54057,46,109,100), 'index.html', ((K 49688,50629,53076,52824) + '\jinbro-design-class\SKILL.md'))
+          foreach ($n in $need) { if (-not (Test-Path -LiteralPath (Join-Path $t $n))) { throw "missing: $n" } }
+          Write-Host 'all files present'
+      - name: install.sh + setup.sh (Git Bash)
+        shell: bash
+        run: |
+          export JINBRO_DESIGN_CLAUDE_DEST="$RUNNER_TEMP/claude-bash/skills"
+          export JINBRO_DESIGN_CODEX_DEST="$RUNNER_TEMP/agents-bash/skills"
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
+          test -f "$JINBRO_DESIGN_CLAUDE_DEST/impeccable/SKILL.md" && test -f "$JINBRO_DESIGN_CODEX_DEST/hallmark/SKILL.md"
+          mkdir -p "$RUNNER_TEMP/site-bash" && cd "$RUNNER_TEMP/site-bash"
+          bash "$JINBRO_DESIGN_CLAUDE_DEST/jinbro-design-class/scripts/setup.sh" --sample
+          test -f 프롬프트팩.md && test -f 수업코치/jinbro-design-class/SKILL.md
