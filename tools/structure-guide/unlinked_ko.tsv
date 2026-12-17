@@ -1,0 +1,50 @@
+# products.csv 의 권장 이름(Landing Page Pattern)이 landing.csv 의 이름 · ID · 별칭과 바로 이어지지 않는 48개에 붙인 수업용 해석 (사람이 적은 것). 칸은 | 로 나눈다.
+# 번호 | 원본 권장 이름(products.csv 와 같아야 한다) | 갈래(복합 = 구성 요소가 랜딩 구조에 대응, 일부 = 일부만 대응, 화면 = 서비스 안의 화면 구성이라 홍보용 홈페이지 구조가 아님) | 수업용 해석
+6|N/A - Dashboard focused|화면|원본이 '해당 없음, 대시보드 중심'이라고 적었다. 서비스 안의 현황 화면이고 홍보용 홈페이지 순서가 아니다. 이 서비스를 알리는 홈페이지를 만드는 것인지 먼저 확인한다
+7|N/A - Analytics focused|화면|원본이 '해당 없음, 분석 화면 중심'이라고 적었다. 서비스 안의 분석 화면이고 홍보용 홈페이지 순서가 아니다. 알리는 홈페이지를 만드는 것인지 먼저 확인한다
+30|FAQ/Documentation|복합|landing.csv 16번 이름 'FAQ/Documentation Landing'에서 'Landing'이 빠진 표기로 본다
+32|Hero-Centric Design + Social Proof|복합|큰 사진으로 첫인상을 줄지(32번), 후기로 믿음을 먼저 줄지(2번)가 갈린다. 손님이 예약 전에 사진을 보는지 후기를 보는지부터 확인한다
+34|Hero-Centric Design + Conversion|복합|음식 사진으로 끌지(32번), 예약 · 주문까지 단계로 끌지(5번)가 갈린다. 손님이 예약하는지, 주문하는지, 찾아오는지부터 확인한다
+38|Hero-Centric Design + Social Proof|복합|객실 사진으로 첫인상을 줄지(32번), 다른 손님의 후기로 믿음을 줄지(2번)가 갈린다. 날짜를 정하고 오는 손님이 많은지, 조건이나 후기를 먼저 확인하는 손님이 많은지부터 확인한다
+44|Storytelling-Driven + Trust|복합|활동 이야기로 공감을 얻을지(10번), 쓰임과 근거로 믿음을 줄지(33번)가 갈린다. 방문자가 후원하려는지, 단체를 확인하려는지부터 확인한다
+49|Feature-Rich Showcase + Conversion|복합|서비스 범위를 넓게 보여 줄지(31번), 견적 · 접수까지 단계로 끌지(5번)가 갈린다. ui-reasoning.csv는 실시간 현황(34번)을 권한다. 방문자가 조회하러 오는지 맡기러 오는지부터 확인한다
+62|Hero-Centric Design + Conversion|복합|꽃 사진으로 끌지(32번), 주문까지 단계로 끌지(5번)가 갈린다. 온라인 주문을 받는지, 매장 방문이 주인지부터 확인한다
+63|Hero-Centric Design + Conversion|복합|메뉴와 공간 사진으로 찾아오게 할지(32번), 주문 · 예약을 단계로 받을지(5번)가 갈린다. 손님이 찾아오는지, 미리 주문하는지부터 확인한다
+68|Feature-Rich Showcase + Conversion|복합|플랫폼의 기능을 넓게 보여 줄지(31번), 의뢰 등록까지 단계로 끌지(5번)가 갈린다. 의뢰하는 쪽과 일하는 쪽 중 누구를 먼저 모을지부터 확인한다
+73|Feature-Rich Showcase + Conversion|복합|상품 구성을 넓게 보여 줄지(31번), 구매까지 단계로 끌지(5번)가 갈린다. 상품이 여러 개인지 하나인지부터 확인한다
+74|Hero-Centric Design + Social Proof|복합|공간과 모임 사진으로 맞을지(32번), 구성원의 이야기로 믿음을 줄지(2번)가 갈린다. 처음 오는 사람이 무엇을 궁금해하는지부터 확인한다
+77|Hero-Centric Design + Conversion|복합|작품 사진으로 끌지(32번), 예매까지 단계로 끌지(5번)가 갈린다. 예매를 이 홈페이지에서 받는지부터 확인한다
+81|Minimal & Direct + Documentation|복합|설치 한 줄로 바로 가게 할지(4번), 문서를 찾게 할지(16번)가 갈린다. 처음 쓰는 사람과 이미 쓰는 사람 중 누가 더 많이 오는지부터 확인한다
+82|Storytelling-Driven + Research|일부|'Storytelling-Driven'은 10번에 대응한다. 'Research'는 대응하는 구조가 없고 연구 근거 구역을 더하라는 뜻으로 읽는다
+83|Immersive Experience + Hero|일부|'Immersive Experience'는 17번 이름을 줄인 표기로, 'Hero'는 32번으로 읽는다. 체험 요소를 실제로 만들 수 있는지부터 확인한다
+84|Portfolio Grid + Visuals|일부|'Portfolio Grid'는 26번 이름과 같다. 'Visuals'는 대응하는 구조가 없고 큰 사진을 쓰라는 뜻으로 읽는다. 보여 줄 시공 · 설계 사진이 있는지부터 확인한다
+87|Real-Time Monitor|화면|34번 별칭 'Real-Time Monitoring'과 한 낱말 차이다. 관제 화면 자체를 가리킨다. 알리는 홈페이지를 만드는 것인지 먼저 확인한다
+90|Interactive Demo + Data|일부|'Interactive Demo'는 3번 별칭 'Interactive Product Demo'를 줄인 표기로 읽는다. 'Data'는 대응하는 구조가 없고 수치 근거 구역을 더하라는 뜻으로 읽는다. 수치는 확인된 것만 쓴다
+162|Content-Index + Search|화면|글 목록과 검색으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다. 가까운 구조는 ui-reasoning.csv 쪽 연결이다
+163|Quick Start + Interactive Docs|화면|빠른 시작과 문서로 된 개발자용 화면이다. 홍보용 홈페이지 순서가 아니다
+164|Feed + Thread View|화면|글 목록과 글타래로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+165|Filter-Heavy Grid + Map|화면|조건 고르기와 지도 목록으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+166|Timeline + Severity Indicators|화면|시간순 기록과 심각도 표시로 된 현황 화면이다. 홍보용 홈페이지 순서가 아니다
+167|Search-First + Hierarchical Navigation|화면|검색과 단계별 분류로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+168|Live Auction Feed + Countdown|화면|진행 중인 경매 목록과 남은 시간으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+169|Timeline + Version List|화면|시간순 버전 목록으로 된 화면이다. 홍보용 홈페이지 순서가 아니다
+171|Filter-Heavy Grid + Map|화면|조건 고르기와 지도 목록으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+172|Hero + Agenda + CFP|일부|첫 화면, 일정표, 발표 신청 안내 순서다. landing.csv 18번(행사 안내형)과 구역이 겹친다. 발표 신청을 받는 행사인지부터 확인한다
+174|Full-Screen Immersive|화면|화면 가득한 안내 화면 자체를 가리킨다. 17번 이름과 가깝다. 알리는 홈페이지를 만드는 것인지 먼저 확인한다
+175|Feature-Rich Showcase + Conversion|복합|기능을 넓게 보여 줄지(31번), 가입까지 단계로 끌지(5번)가 갈린다. ui-reasoning.csv는 기업 안내 관문(25번)을 권한다. 고객이 개인인지 기업인지부터 확인한다
+176|Feature List + Toggle Panel|화면|기능 목록과 켜고 끄는 조작판으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+177|Service Directory + Search|화면|서비스 목록과 검색으로 된 포털 화면이다. 홍보용 홈페이지 순서가 아니다
+178|Opportunity Grid + Search|화면|공고 목록과 검색으로 된 포털 화면이다. 홍보용 홈페이지 순서가 아니다
+179|Dashboard + Course Grid|화면|현황판과 과정 목록으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+181|Hero + Install + Contribute|일부|첫 화면, 설치 방법, 참여 방법 순서다. landing.csv에 같은 구조는 없고 1번(기본형)과 가깝다
+182|Health Summary Dashboard|화면|건강 요약 현황판 자체를 가리킨다. 홍보용 홈페이지 순서가 아니다
+183|Search-First + Results Grid|화면|검색과 결과 목록으로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+184|Feed + Thread View|화면|글 목록과 글타래로 된 서비스 화면이다. 홍보용 홈페이지 순서가 아니다
+185|Overview + People + Publications|일부|소개, 구성원, 논문 순서다. landing.csv에 같은 구조는 없고 26번(작업 모음형)과 가깝다
+186|Interactive Product Demo + CTA|일부|'Interactive Product Demo'는 3번의 별칭이다. 'CTA'는 버튼을 분명히 두라는 뜻으로 읽는다
+187|Hero + Rating Summary + Review Feed|일부|첫 화면, 평점 요약, 후기 목록 순서다. landing.csv 19번(평점 · 후기 중심형)과 구역이 겹친다
+188|Bot Fleet Dashboard|화면|자동화 로봇 현황판 자체를 가리킨다. 홍보용 홈페이지 순서가 아니다
+191|Wall-of-Love Grid|화면|후기를 벽처럼 모아 보여 주는 화면 자체를 가리킨다. 홍보용 홈페이지 순서가 아니다
+192|Event Grid + Seat Map|화면|행사 목록과 좌석 배치도로 된 예매 화면이다. 홍보용 홈페이지 순서가 아니다
+193|N/A - Map-first tool|화면|원본이 '해당 없음, 지도가 먼저인 도구'라고 적었다. 알리는 홈페이지를 만드는 것인지 먼저 확인한다
+194|N/A - Imagery exploration tool|화면|원본이 '해당 없음, 영상 탐색 도구'라고 적었다. 알리는 홈페이지를 만드는 것인지 먼저 확인한다
