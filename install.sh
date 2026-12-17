@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# 원-레포 설치: 수업 코치 jinbro-design-class + 디자인 스킬 5종 (맥 · 리눅스 · 윈도우 Git Bash). git이 없어도 된다.
-#   curl -fsSL https://raw.githubusercontent.com/Jinbro98/jinbro-design-class/main/install.sh | bash
+# 원-레포 설치: 수업 코치 jinbro-design-class + 디자인 스킬 5종 + Site Clone 묶음 4개 + Astryx 1개 + Hairline 묶음 2개 (스킬 13개. 맥 · 리눅스 · 윈도우 Git Bash). git이 없어도 된다.
+#   받은 폴더에서:  bash install.sh        (스킬은 이 파일 옆의 skills/ 에서 복사한다. 스킬을 내려받지 않는다.
+#                                           인터넷을 쓰는 것은 끝의 Impeccable 실행 파일 미리 받기뿐이다. JINBRO_DESIGN_SKIP_ENGINE=1 로 끈다)
+#   온라인에서:     curl -fsSL https://raw.githubusercontent.com/Jinbro98/jinbro-design-class/main/install.sh | bash
+#                   (GitHub에 올라가 있는 판을 받는다. 받은 폴더와 판이 다를 수 있다)
 #
 # 설치 위치
 #   Claude Code: ~/.claude/skills/<스킬>
@@ -23,7 +26,13 @@ set -euo pipefail
 
 REPO="Jinbro98/jinbro-design-class"
 BRANCH="${JINBRO_DESIGN_BRANCH:-main}"
-SKILLS="jinbro-design-class ui-ux-pro-max design-taste-frontend hallmark emil-design-eng impeccable"
+# Site Clone 묶음: clone-site 가 dom-clone · shader-extract 를, remix-site 가 clone-site · dom-clone 을 옆 폴더(../이름)로 읽는다.
+# 그래서 네 폴더는 언제나 같은 스킬 폴더에 나란히 놓는다.
+SITE_CLONE_SKILLS="clone-site remix-site dom-clone shader-extract"
+# 확장 · 응용 스킬: Astryx 1개와 Hairline 묶음 2개. hairline-adopt 는 /hairline-create 를 불러 일한다. 그래서 두 폴더는 언제나 같이 놓는다.
+HAIRLINE_SKILLS="hairline-create hairline-adopt"
+EXTRA_SKILLS="astryx $HAIRLINE_SKILLS"
+SKILLS="jinbro-design-class ui-ux-pro-max design-taste-frontend hallmark emil-design-eng impeccable $SITE_CLONE_SKILLS $EXTRA_SKILLS"
 ARCHIVE_URL="${JINBRO_DESIGN_ARCHIVE_URL:-https://github.com/$REPO/archive/refs/heads/$BRANCH.tar.gz}"
 TARGETS="${JINBRO_DESIGN_TARGETS:-claude,codex}"
 CLAUDE_DEST="${JINBRO_DESIGN_CLAUDE_DEST:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills}"
@@ -48,7 +57,7 @@ if [ -z "$SRC" ]; then
 fi
 if [ -z "$SRC" ]; then
   TMP="$(mktemp -d 2>/dev/null || mktemp -d -t jinbro-design-class)"
-  echo "수업 코치와 디자인 스킬 5종을 내려받는 중... (수십 MB라 잠시 걸립니다)"
+  echo "수업 코치와 디자인 스킬 5종, Site Clone 묶음, Astryx · Hairline을 내려받는 중... (수십 MB라 잠시 걸립니다)"
   curl -fsSL "$ARCHIVE_URL" | tar -xzf - -C "$TMP"
   FOUND="$(find "$TMP" -maxdepth 3 -type d -name jinbro-design-class -path '*/skills/*' | head -n 1)"
   if [ -n "$FOUND" ]; then SRC="$(cd "$FOUND/../.." && pwd -P)"; fi
@@ -198,6 +207,20 @@ else
   echo "  puppeteer-core: Node.js 설치 뒤에 npm i -g puppeteer-core (Hallmark 브라우저 검증용)"
 fi
 
+# Site Clone(clone-site)은 세션에서 브라우저를 직접 조작할 수 있어야 돈다. 이 설치는 브라우저 조작 도구를 깔지 않는다 (알려 주기만 한다)
+if command -v playwright-cli >/dev/null 2>&1; then
+  echo "  Site Clone 브라우저 조작: playwright-cli 있음"
+else
+  echo "  Site Clone 브라우저 조작: playwright-cli 없음 → 세션에 다른 브라우저 조작 도구(Playwright · Chrome 연결 등)가 있으면 됩니다. 없으면 실습 2-C는 무료 템플릿으로 진행하세요"
+fi
+
+# Astryx 스킬은 astryx 명령(@astryxdesign/cli)으로 문서와 템플릿을 읽는다. 이 설치는 그 명령을 깔지 않는다 (알려 주기만 한다)
+if command -v astryx >/dev/null 2>&1; then
+  echo "  Astryx 명령(astryx): 있음"
+else
+  echo "  Astryx 명령(astryx): 없음 → Astryx 스킬을 쓸 때만 필요합니다. 쓰려면 직접 설치: npm i -g @astryxdesign/cli (Node.js 22.13 이상)"
+fi
+
 # Impeccable은 처음 쓸 때 실행 파일을 내려받는다. 수업 중에 멈추지 않게 지금 받아 둔다
 if [ "${JINBRO_DESIGN_SKIP_ENGINE:-}" = 1 ]; then
   echo "  Impeccable 실행 파일: 건너뜀 (처음 쓸 때 받습니다)"
@@ -209,8 +232,10 @@ else
 fi
 
 echo ""
-echo "설치 완료: 수업 코치 + 디자인 스킬 5종"
+echo "설치 완료: 수업 코치 + 디자인 스킬 5종 + Site Clone 묶음 4개 (clone-site · remix-site · dom-clone · shader-extract) + Astryx (astryx) + Hairline 묶음 2개 (hairline-create · hairline-adopt)"
 if [ "$BACKED" = 1 ]; then echo "전에 있던 같은 이름의 스킬은 $BACKUP 에 옮겨 두었어요. 직접 고친 파일이 있었다면 거기에 그대로 있습니다."; fi
 echo "다음: 새 세션을 열고 코치를 불러 주세요."
 echo "  Claude Code: /jinbro-design-class"
 echo "  Codex:       \$jinbro-design-class"
+echo "Site Clone 묶음과 Astryx · Hairline은 Claude Code 기준으로 안내합니다. Codex 폴더에도 놓였지만 Codex에서의 동작은 확인하지 않았습니다."
+echo "Astryx · Hairline은 실습 1~5 밖의 확장 · 응용 스킬입니다. 수업 실습에는 없어도 됩니다."

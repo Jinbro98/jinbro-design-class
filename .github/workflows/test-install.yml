@@ -18,11 +18,34 @@ jobs:
           export JINBRO_DESIGN_CLAUDE_DEST="$RUNNER_TEMP/claude/skills"
           export JINBRO_DESIGN_CODEX_DEST="$RUNNER_TEMP/agents/skills"
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
-          for s in jinbro-design-class ui-ux-pro-max design-taste-frontend hallmark emil-design-eng impeccable; do
+          for s in jinbro-design-class ui-ux-pro-max design-taste-frontend hallmark emil-design-eng impeccable clone-site remix-site dom-clone shader-extract astryx hairline-create hairline-adopt; do
             test -f "$JINBRO_DESIGN_CLAUDE_DEST/$s/SKILL.md"
             test -f "$JINBRO_DESIGN_CODEX_DEST/$s/SKILL.md"
           done
+          # Practice 1 structure data ships inside the coach skill
+          for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
+            for f in structure-guide.md structure-index.md structure-types.md; do test -s "$root/jinbro-design-class/references/$f"; done
+          done
+          # Site Clone bundle: the four folders sit side by side, so the sibling paths (../name) the skills use resolve
+          for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
+            test -f "$root/clone-site/../dom-clone/references/asset-resolution.md"
+            test -f "$root/clone-site/../shader-extract/SKILL.md"
+            test -f "$root/remix-site/../clone-site/scripts/tokens-probe.js"
+            test -f "$root/shader-extract/ATTRIBUTION.md"
+            test -f "$root/shader-extract/vendor/web-shader-extractor/SKILL.md"
+          done
+          # Extension skills: Astryx (one file) and the Hairline bundle (hairline-adopt calls /hairline-create, so both folders must be there)
+          for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
+            test -s "$root/astryx/SKILL.md"
+            test -s "$root/hairline-adopt/SKILL.md"
+            for f in SKILL.md kernel.js bench.html build.mjs validate.mjs look.mjs read.mjs rules.md examples/terrain.js examples/riffle.js; do test -s "$root/hairline-create/$f"; done
+          done
+          node "$JINBRO_DESIGN_CLAUDE_DEST/clone-site/scripts/build-bundle.js" "$RUNNER_TEMP/probes.bundle.js"
+          test -s "$RUNNER_TEMP/probes.bundle.js"
           python3 "$JINBRO_DESIGN_CLAUDE_DEST/ui-ux-pro-max/scripts/search.py" "coffee roastery" --domain product -n 1
+          # Hairline: a bundled example assembles into one page and passes the skill's own static checks (no network, no browser)
+          mkdir -p "$RUNNER_TEMP/hairline"
+          (cd "$RUNNER_TEMP/hairline" && node "$JINBRO_DESIGN_CLAUDE_DEST/hairline-create/build.mjs" "$JINBRO_DESIGN_CLAUDE_DEST/hairline-create/examples/terrain.js" && node "$JINBRO_DESIGN_CLAUDE_DEST/hairline-create/validate.mjs" hairline-terrain.html)
       - name: reinstall keeps edited files (moved to backup, never deleted)
         run: |
           export JINBRO_DESIGN_CLAUDE_DEST="$RUNNER_TEMP/claude/skills"
@@ -54,9 +77,27 @@ jobs:
           $env:JINBRO_DESIGN_CLAUDE_DEST = Join-Path $env:RUNNER_TEMP 'claude\skills'
           $env:JINBRO_DESIGN_CODEX_DEST = Join-Path $env:RUNNER_TEMP 'agents\skills'
           irm "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.ps1" | iex
-          foreach ($s in 'jinbro-design-class','ui-ux-pro-max','design-taste-frontend','hallmark','emil-design-eng','impeccable') {
+          foreach ($s in 'jinbro-design-class','ui-ux-pro-max','design-taste-frontend','hallmark','emil-design-eng','impeccable','clone-site','remix-site','dom-clone','shader-extract','astryx','hairline-create','hairline-adopt') {
             if (-not (Test-Path (Join-Path $env:JINBRO_DESIGN_CLAUDE_DEST "$s\SKILL.md"))) { throw "claude: $s not installed" }
             if (-not (Test-Path (Join-Path $env:JINBRO_DESIGN_CODEX_DEST "$s\SKILL.md"))) { throw "codex: $s not installed" }
+          }
+          # Practice 1 structure data ships inside the coach skill
+          foreach ($root in $env:JINBRO_DESIGN_CLAUDE_DEST, $env:JINBRO_DESIGN_CODEX_DEST) {
+            foreach ($f in 'structure-guide.md','structure-index.md','structure-types.md') {
+              if (-not (Test-Path -LiteralPath (Join-Path $root "jinbro-design-class\references\$f"))) { throw "coach: missing $f in $root" }
+            }
+          }
+          # Site Clone bundle: sibling paths (..\name) must resolve in both skills folders
+          foreach ($root in $env:JINBRO_DESIGN_CLAUDE_DEST, $env:JINBRO_DESIGN_CODEX_DEST) {
+            foreach ($rel in 'clone-site\..\dom-clone\references\asset-resolution.md','clone-site\..\shader-extract\SKILL.md','remix-site\..\clone-site\scripts\tokens-probe.js','shader-extract\ATTRIBUTION.md','shader-extract\vendor\web-shader-extractor\SKILL.md') {
+              if (-not (Test-Path -LiteralPath (Join-Path $root $rel))) { throw "site clone bundle: missing $rel in $root" }
+            }
+          }
+          # Extension skills: Astryx (one file) and the Hairline bundle (hairline-adopt calls /hairline-create, so both folders must be there)
+          foreach ($root in $env:JINBRO_DESIGN_CLAUDE_DEST, $env:JINBRO_DESIGN_CODEX_DEST) {
+            foreach ($rel in 'astryx\SKILL.md','hairline-adopt\SKILL.md','hairline-create\SKILL.md','hairline-create\kernel.js','hairline-create\bench.html','hairline-create\build.mjs','hairline-create\validate.mjs','hairline-create\look.mjs','hairline-create\read.mjs','hairline-create\examples\terrain.js') {
+              if (-not (Test-Path -LiteralPath (Join-Path $root $rel))) { throw "extension skills: missing $rel in $root" }
+            }
           }
       - name: reinstall keeps edited files (Windows PowerShell 5.1)
         shell: powershell
@@ -94,6 +135,14 @@ jobs:
           export JINBRO_DESIGN_CODEX_DEST="$RUNNER_TEMP/agents-bash/skills"
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" | bash
           test -f "$JINBRO_DESIGN_CLAUDE_DEST/impeccable/SKILL.md" && test -f "$JINBRO_DESIGN_CODEX_DEST/hallmark/SKILL.md"
+          test -f "$JINBRO_DESIGN_CLAUDE_DEST/clone-site/SKILL.md" && test -f "$JINBRO_DESIGN_CODEX_DEST/remix-site/SKILL.md"
+          test -f "$JINBRO_DESIGN_CLAUDE_DEST/dom-clone/SKILL.md" && test -f "$JINBRO_DESIGN_CLAUDE_DEST/shader-extract/vendor/web-shader-extractor/SKILL.md"
+          for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
+            test -f "$root/astryx/SKILL.md"
+            test -f "$root/hairline-create/SKILL.md"
+            test -f "$root/hairline-create/kernel.js"
+            test -f "$root/hairline-adopt/SKILL.md"
+          done
           mkdir -p "$RUNNER_TEMP/site-bash" && cd "$RUNNER_TEMP/site-bash"
           bash "$JINBRO_DESIGN_CLAUDE_DEST/jinbro-design-class/scripts/setup.sh" --sample
           test -f 프롬프트팩.md && test -f 수업코치/jinbro-design-class/SKILL.md

@@ -1,5 +1,10 @@
-# One-repo installer for Windows PowerShell: the class coach (jinbro-design-class) + 5 design skills. No git needed.
-#   irm https://raw.githubusercontent.com/Jinbro98/jinbro-design-class/main/install.ps1 | iex
+# One-repo installer for Windows PowerShell: the class coach (jinbro-design-class) + 5 design skills
+# + the Site Clone bundle (4 skills) + Astryx (1 skill) + the Hairline bundle (2 skills). 13 skills. No git needed.
+#   From a folder you were given:  powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+#                                  (the skills are copied from the skills\ folder next to this file; no skill is downloaded.
+#                                   Only the Impeccable engine pre-fetch at the end uses the internet; JINBRO_DESIGN_SKIP_ENGINE=1 turns it off)
+#   Online:  irm https://raw.githubusercontent.com/Jinbro98/jinbro-design-class/main/install.ps1 | iex
+#            (downloads the version that is on GitHub; it can differ from a folder you were given)
 #
 # Installs to
 #   Claude Code: %USERPROFILE%\.claude\skills\<skill>
@@ -28,7 +33,14 @@ try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::S
 $repo = 'Jinbro98/jinbro-design-class'
 $branch = if ($env:JINBRO_DESIGN_BRANCH) { $env:JINBRO_DESIGN_BRANCH } else { 'main' }
 $archiveUrl = if ($env:JINBRO_DESIGN_ARCHIVE_URL) { $env:JINBRO_DESIGN_ARCHIVE_URL } else { "https://github.com/$repo/archive/refs/heads/$branch.zip" }
-$SKILLS = @('jinbro-design-class', 'ui-ux-pro-max', 'design-taste-frontend', 'hallmark', 'emil-design-eng', 'impeccable')
+# Site Clone bundle: clone-site reads dom-clone and shader-extract, and remix-site reads clone-site and dom-clone,
+# through sibling paths (..\name). The four folders therefore always go side by side into the same skills folder.
+$SITE_CLONE_SKILLS = @('clone-site', 'remix-site', 'dom-clone', 'shader-extract')
+# Extension skills: Astryx (1) and the Hairline bundle (2). hairline-adopt works by calling /hairline-create,
+# so the two Hairline folders always go together.
+$HAIRLINE_SKILLS = @('hairline-create', 'hairline-adopt')
+$EXTRA_SKILLS = @('astryx') + $HAIRLINE_SKILLS
+$SKILLS = @('jinbro-design-class', 'ui-ux-pro-max', 'design-taste-frontend', 'hallmark', 'emil-design-eng', 'impeccable') + $SITE_CLONE_SKILLS + $EXTRA_SKILLS
 $targets = if ($env:JINBRO_DESIGN_TARGETS) { $env:JINBRO_DESIGN_TARGETS } else { 'claude,codex' }
 $targetList = $targets.Split(',') | ForEach-Object { $_.Trim().ToLower() }
 $claudeBase = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { Join-Path $HOME '.claude' }
@@ -50,7 +62,7 @@ try {
     if (-not $src) {
         $tmp = Join-Path ([IO.Path]::GetTempPath()) ('jinbro-design-class-' + [guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $tmp | Out-Null
-        Write-Host 'Downloading the class coach and the 5 design skills... (tens of MB, this takes a moment)'
+        Write-Host 'Downloading the class coach, the 5 design skills, the Site Clone bundle, Astryx and Hairline... (tens of MB, this takes a moment)'
         $zip = Join-Path $tmp 'repo.zip'
         Invoke-WebRequest -UseBasicParsing -Uri $archiveUrl -OutFile $zip
         Expand-Archive -LiteralPath $zip -DestinationPath $tmp -Force
@@ -211,6 +223,14 @@ try {
         }
     } else { Write-Host '  puppeteer-core: after installing Node.js run: npm i -g puppeteer-core (Hallmark browser checks)' }
 
+    # Site Clone (clone-site) needs a browser the session can drive. This installer installs no browser tool (report only).
+    if (Get-Command playwright-cli -ErrorAction SilentlyContinue) { Write-Host '  Site Clone browser control: playwright-cli found' }
+    else { Write-Host '  Site Clone browser control: playwright-cli not found -> another browser tool in the session (Playwright, a Chrome connection) also works. Without one, do practice 2-C with a free template' }
+
+    # The Astryx skill reads docs and templates through the astryx command (@astryxdesign/cli). This installer does not install it (report only).
+    if (Get-Command astryx -ErrorAction SilentlyContinue) { Write-Host '  Astryx command (astryx): found' }
+    else { Write-Host '  Astryx command (astryx): not found -> needed only when you use the Astryx skill. To use it, install it yourself: npm i -g @astryxdesign/cli (Node.js 22.13 or later)' }
+
     # Impeccable downloads its engine on first use. Fetch it now so the class does not stall later.
     if ($env:JINBRO_DESIGN_SKIP_ENGINE -eq '1') {
         Write-Host '  Impeccable engine: skipped (it downloads on first use)'
@@ -224,11 +244,13 @@ try {
     }
 
     Write-Host ''
-    Write-Host 'Installed: the class coach + 5 design skills'
+    Write-Host 'Installed: the class coach + 5 design skills + the Site Clone bundle (clone-site, remix-site, dom-clone, shader-extract) + Astryx (astryx) + the Hairline bundle (hairline-create, hairline-adopt)'
     if ($script:backed) { Write-Host "Skills of the same name that were there before are in $($script:backup) (files you edited are still there)" }
     Write-Host 'Next: open a new session and call the coach.'
     Write-Host '  Claude Code: /jinbro-design-class'
     Write-Host '  Codex:       $jinbro-design-class'
+    Write-Host 'The Site Clone bundle, Astryx and Hairline are documented for Claude Code. They are also placed in the Codex folder, but they were not tested in Codex.'
+    Write-Host 'Astryx and Hairline are extension skills outside practices 1 to 5. The class practices do not need them.'
 }
 finally {
     if ($tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
