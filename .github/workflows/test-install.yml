@@ -152,7 +152,8 @@ jobs:
             test -f "$root/hairline-create/SKILL.md"
             test -f "$root/hairline-create/kernel.js"
             test -f "$root/hairline-adopt/SKILL.md"
-            test "$(sha256sum "$root/jinbro-design-class/references/designer-collab-guide.md" | cut -d' ' -f1)" = "288fbd5788734b600b345f507226bdc532b04e2e00b41baa63d6362a71de9c3c"
+            # Read through stdin: with a backslash in the path (D:\a\_temp) GNU sha256sum puts a backslash in front of the hash
+            test "$(sha256sum < "$root/jinbro-design-class/references/designer-collab-guide.md" | cut -d' ' -f1)" = "288fbd5788734b600b345f507226bdc532b04e2e00b41baa63d6362a71de9c3c"
           done
           mkdir -p "$RUNNER_TEMP/site-bash" && cd "$RUNNER_TEMP/site-bash"
           bash "$JINBRO_DESIGN_CLAUDE_DEST/jinbro-design-class/scripts/setup.sh" --sample
