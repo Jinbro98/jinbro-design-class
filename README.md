@@ -7,6 +7,7 @@ jinbro 오프라인 수업 **"AI티 빼는 홈페이지 디자인 마감 워크�
 - **디자인 스킬 5종**: UI UX Pro Max, Taste Skill, Hallmark, Emil Design Engineering, Impeccable. 2026-12-09에 각 제작자의 공식 GitHub 최신본을 그대로 담았습니다
 - **Site Clone 묶음 (스킬 4개)**: `clone-site`, `remix-site`, 그리고 그 둘이 안에서 부르는 `dom-clone`, `shader-extract`. 2026-12-14에 제작자의 GitHub 원본을 그대로 담았습니다. 주소만 있는 내 사이트나 다시 써도 된다고 허락받은 페이지의 틀을 가져올 때 씁니다 (실습 2-C의 선택지)
 - **확장 · 응용 스킬 3개 (2026-12-17 추가)**: Astryx `astryx` 하나와 Hairline 묶음 `hairline-create` · `hairline-adopt` 둘. 2026-12-17에 각 제작자의 공식 GitHub 원본을 그대로 담았습니다. 실습 1~5에는 쓰지 않습니다. 강사가 화면으로 시연한 것을 수업 뒤에 직접 해 볼 때 씁니다
+- **디자이너 협업 가이드 (2026-12-18 추가)**: 보조강사 백경 디자이너님의 실전법 [클로드와 디자인하는 법](skills/jinbro-design-class/references/designer-collab-guide.md) 한 장. 수업 코치 폴더 안에 들어 있어서 설치하면 같이 내려옵니다. 스킬 수는 그대로 열세 개입니다.
 
 코치와 디자인 스킬 5종은 Claude Code와 Codex 양쪽에서 씁니다. Site Clone 묶음과 Astryx · Hairline은 양쪽 스킬 폴더에 다 놓이지만 Claude Code 기준으로만 안내합니다. Codex에서 도는지는 확인하지 않았습니다. 스킬은 무료이고, Claude Code와 Codex 사용량은 각자 계정에서 나갑니다.
 
@@ -119,6 +120,19 @@ Codex는 `/skills`에서 골라도 됩니다. 스킬이 목록에 안 보이면 
 - `hairline-adopt`는 내 로고나 직접 만든 SVG에만 씁니다. 남의 로고를 바꿔도 그 그림은 그 회사의 표지입니다
 - 이 수업 자료를 준비하면서 확인한 것 (2026-12-17): 설치와 파일 대조, Hairline에 들어 있는 예시 그림 두 개가 페이지로 묶이고 스킬의 글자 기준 검사를 통과하는 것, 임시 폴더에 받은 `astryx` 명령(0.7.27)이 검색과 `build`에 답하는 것까지입니다. Astryx로 페이지를 실제로 만드는 과정, Hairline으로 새 그림을 그려 받는 과정과 브라우저 화면 검사, Codex에서의 동작은 돌려 보지 않았습니다
 
+### 디자이너 협업 가이드 (백경 디자이너님 실전법, 실습 번호 밖)
+보조강사 백경 디자이너님이 클로드와 디자인할 때 쓰는 순서와 문장을 담은 글입니다. 원문을 글자 그대로 실었습니다.
+
+- 바로 읽기: [skills/jinbro-design-class/references/designer-collab-guide.md](skills/jinbro-design-class/references/designer-collab-guide.md)
+- 흐름: 100개 수집 → 마음에 드는 것 분석해 전달 → 위계 정리 → 디테일 수정 → 페르소나 UX 개선 → 검수. 단계마다 그대로 붙여 넣을 문장이 있고, 끝에 '한 번에 붙여 넣는 요청서'가 있습니다 (프롬프트 팩의 '디자이너 실전 요청서'와 같은 문장입니다)
+- 설치하면 놓이는 곳 (방법 1 · 2 · 3 어느 것이든 수업 코치와 같이 놓입니다)
+  - Claude Code: `~/.claude/skills/jinbro-design-class/references/designer-collab-guide.md` (윈도우는 `%USERPROFILE%\.claude\skills\jinbro-design-class\references\designer-collab-guide.md`)
+  - Codex: `~/.agents/skills/jinbro-design-class/references/designer-collab-guide.md` (윈도우는 `%USERPROFILE%\.agents\skills\jinbro-design-class\references\designer-collab-guide.md`)
+- 코치에게 물어도 됩니다. Claude Code는 `/jinbro-design-class 디자이너 협업 가이드 보여 줘`, Codex는 `$jinbro-design-class 디자이너 협업 가이드 보여 줘`. "백경 디자이너님 실전법"이라고 해도 됩니다. 코치는 가이드의 문장을 고치지 않고 그대로 보여 줍니다
+- 실습 1~5의 문장은 프롬프트 팩이 기준입니다. 이 가이드는 실습 번호 밖의 참고 자료이고, 홈페이지뿐 아니라 화면 · 표지 · 썸네일을 맡길 때도 씁니다
+- 방법 4(플러그인)로 설치하면 `~/.claude/skills/`가 아니라 플러그인 보관 폴더(`~/.claude/plugins/` 아래)의 `skills/jinbro-design-class/references/`에 들어옵니다. 코치에게 물으면 똑같이 읽어 줍니다
+- 이 수업 자료를 준비하면서 확인한 것 (2026-12-18): 방법 2 · 3 · 4로 설치한 파일이 원문과 한 글자도 다르지 않은 것 (방법 4는 Claude Code 2.1.341). 가이드의 문장을 돌려서 나오는 결과물과 코치의 실제 답은 확인하지 않았습니다
+
 ## 들어 있는 스킬 열세 개
 | 순서 | 스킬 | 설치 이름 | 하는 일 | 쓰는 실습 | 필요한 것 |
 |---|---|---|---|---|---|
@@ -180,6 +194,7 @@ skills/
 ├─ jinbro-design-class/         수업 코치
 │  ├─ SKILL.md                  코치의 역할 · 진단 · 안내 순서 · 지키는 것
 │  ├─ references/
+│  │  ├─ designer-collab-guide.md 디자이너 협업 가이드. 백경 디자이너님의 '클로드와 디자인하는 법' 원문 (실습 번호 밖)
 │  │  ├─ practices.md           실습 1, 2-A · 2-B · 2-C, 3~5 안내 (준비 · 쓰는 스킬 · 완료 확인 · 막히면)
 │  │  ├─ prompt-pack.md         수업 프롬프트 팩 원문
 │  │  ├─ skills-guide.md        디자인 스킬 5종, Site Clone 묶음, 확장 스킬(Astryx · Hairline) 안내
@@ -220,6 +235,7 @@ LICENSES/                       스킬 5종, Site Clone 묶음, Astryx, Hairline
 
 ## 라이선스
 - 수업 자료(수업 코치 스킬 · 프롬프트 팩 · 연습용 샘플 · 설치 스크립트)는 김진형(jinbro)의 저작물입니다. 수강생 개인 학습용으로 자유롭게 쓰세요. '오후로스터리'는 설명용으로 지어낸 가상 브랜드입니다
+- 디자이너 협업 가이드(`skills/jinbro-design-class/references/designer-collab-guide.md`)는 보조강사 백경 디자이너님의 실전법을 담은 글입니다. 강사가 전달받은 원문을 글자 그대로 실었습니다.
 - 디자인 스킬 5종, Site Clone 묶음, Astryx, Hairline 묶음은 각 제작자의 저작물이고, 원본 라이선스 그대로 담았습니다. 전문과 출처, 가져온 커밋은 `LICENSES/`에 있습니다 (가져온 날짜: 디자인 스킬 5종 2026-12-09, Site Clone 묶음 2026-12-14, Astryx와 Hairline 묶음 2026-12-17)
 
 | 스킬 | 제작자 저장소 | 라이선스 |

@@ -1,7 +1,7 @@
 {
   "name": "jinbro-design-class",
-  "version": "1.2.0",
-  "description": "jinbro 'AI티 빼는 홈페이지 디자인 마감 워크숍' 원-레포. 브랜드 매니저 겸 실습 코치와 디자인 스킬 5종(UI UX Pro Max, Taste Skill, Hallmark, Emil Design Engineering, Impeccable), Site Clone 묶음 4개(clone-site, remix-site, dom-clone, shader-extract), 확장 스킬 Astryx(astryx)와 Hairline 묶음 2개(hairline-create, hairline-adopt)까지 스킬 13개를 한 번에 담았다.",
+  "version": "1.2.1",
+  "description": "jinbro 'AI티 빼는 홈페이지 디자인 마감 워크숍' 원-레포. 브랜드 매니저 겸 실습 코치와 디자인 스킬 5종(UI UX Pro Max, Taste Skill, Hallmark, Emil Design Engineering, Impeccable), Site Clone 묶음 4개(clone-site, remix-site, dom-clone, shader-extract), 확장 스킬 Astryx(astryx)와 Hairline 묶음 2개(hairline-create, hairline-adopt)까지 스킬 13개를 한 번에 담았다. 수업 코치 안에 보조강사 백경 디자이너님의 디자이너 협업 가이드(references/designer-collab-guide.md)가 같이 들어 있다.",
   "author": { "name": "김진형 (jinbro)" },
   "homepage": "https://github.com/Jinbro98/jinbro-design-class",
   "keywords": ["claude-code", "codex", "design", "homepage", "class", "korean"]

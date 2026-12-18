@@ -26,6 +26,10 @@ jobs:
           for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
             for f in structure-guide.md structure-index.md structure-types.md; do test -s "$root/jinbro-design-class/references/$f"; done
           done
+          # Designer collaboration guide ships inside the coach skill, byte for byte the same as the source file
+          for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
+            test "$(shasum -a 256 "$root/jinbro-design-class/references/designer-collab-guide.md" | cut -d' ' -f1)" = "288fbd5788734b600b345f507226bdc532b04e2e00b41baa63d6362a71de9c3c"
+          done
           # Site Clone bundle: the four folders sit side by side, so the sibling paths (../name) the skills use resolve
           for root in "$JINBRO_DESIGN_CLAUDE_DEST" "$JINBRO_DESIGN_CODEX_DEST"; do
             test -f "$root/clone-site/../dom-clone/references/asset-resolution.md"
@@ -87,6 +91,12 @@ jobs:
               if (-not (Test-Path -LiteralPath (Join-Path $root "jinbro-design-class\references\$f"))) { throw "coach: missing $f in $root" }
             }
           }
+          # Designer collaboration guide ships inside the coach skill, byte for byte the same as the source file
+          foreach ($root in $env:JINBRO_DESIGN_CLAUDE_DEST, $env:JINBRO_DESIGN_CODEX_DEST) {
+            $g = Join-Path $root 'jinbro-design-class\references\designer-collab-guide.md'
+            if (-not (Test-Path -LiteralPath $g)) { throw "coach: missing designer-collab-guide.md in $root" }
+            if ((Get-FileHash -LiteralPath $g -Algorithm SHA256).Hash.ToLower() -ne '288fbd5788734b600b345f507226bdc532b04e2e00b41baa63d6362a71de9c3c') { throw "coach: designer-collab-guide.md differs from the source in $root" }
+          }
           # Site Clone bundle: sibling paths (..\name) must resolve in both skills folders
           foreach ($root in $env:JINBRO_DESIGN_CLAUDE_DEST, $env:JINBRO_DESIGN_CODEX_DEST) {
             foreach ($rel in 'clone-site\..\dom-clone\references\asset-resolution.md','clone-site\..\shader-extract\SKILL.md','remix-site\..\clone-site\scripts\tokens-probe.js','shader-extract\ATTRIBUTION.md','shader-extract\vendor\web-shader-extractor\SKILL.md') {
@@ -142,6 +152,7 @@ jobs:
             test -f "$root/hairline-create/SKILL.md"
             test -f "$root/hairline-create/kernel.js"
             test -f "$root/hairline-adopt/SKILL.md"
+            test "$(sha256sum "$root/jinbro-design-class/references/designer-collab-guide.md" | cut -d' ' -f1)" = "288fbd5788734b600b345f507226bdc532b04e2e00b41baa63d6362a71de9c3c"
           done
           mkdir -p "$RUNNER_TEMP/site-bash" && cd "$RUNNER_TEMP/site-bash"
           bash "$JINBRO_DESIGN_CLAUDE_DEST/jinbro-design-class/scripts/setup.sh" --sample

@@ -251,6 +251,12 @@ try {
     Write-Host '  Codex:       $jinbro-design-class'
     Write-Host 'The Site Clone bundle, Astryx and Hairline are documented for Claude Code. They are also placed in the Codex folder, but they were not tested in Codex.'
     Write-Host 'Astryx and Hairline are extension skills outside practices 1 to 5. The class practices do not need them.'
+    # The designer collaboration guide ships inside the coach skill folder, so it lands with the coach. Report where it is.
+    $guideRel = 'jinbro-design-class\references\designer-collab-guide.md'
+    foreach ($root in $roots) {
+        $guide = Join-Path $root $guideRel
+        if (Test-Path -LiteralPath $guide) { Write-Host "Also placed: the designer collaboration guide (assistant instructor's Claude design workflow) -> $guide" }
+    }
 }
 finally {
     if ($tmp) { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }

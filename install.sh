@@ -239,3 +239,7 @@ echo "  Claude Code: /jinbro-design-class"
 echo "  Codex:       \$jinbro-design-class"
 echo "Site Clone 묶음과 Astryx · Hairline은 Claude Code 기준으로 안내합니다. Codex 폴더에도 놓였지만 Codex에서의 동작은 확인하지 않았습니다."
 echo "Astryx · Hairline은 실습 1~5 밖의 확장 · 응용 스킬입니다. 수업 실습에는 없어도 됩니다."
+# 디자이너 협업 가이드는 수업 코치 폴더 안에 들어 있어 코치와 같이 놓인다. 놓인 자리를 알려 준다
+GUIDE_REL="jinbro-design-class/references/designer-collab-guide.md"
+if [ "$DID_CLAUDE" = 1 ] && [ -f "$CLAUDE_DEST/$GUIDE_REL" ]; then echo "디자이너 협업 가이드(백경 디자이너님 실전법)도 같이 놓였습니다: $CLAUDE_DEST/$GUIDE_REL"; fi
+if [ "$DID_CODEX" = 1 ] && [ -f "$CODEX_DEST/$GUIDE_REL" ]; then echo "디자이너 협업 가이드(백경 디자이너님 실전법)도 같이 놓였습니다: $CODEX_DEST/$GUIDE_REL"; fi
